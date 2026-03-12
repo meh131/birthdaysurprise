@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise</title>
+
+<style>
+body{
+text-align:center;
+font-family:Arial;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+button{
+padding:15px 30px;
+font-size:22px;
+background:#ff4081;
+color:white;
+border:none;
+border-radius:30px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+#message{
+display:none;
+font-size:25px;
+margin-top:20px;
+}
+.balloon {
+position: fixed;
+bottom: -100px;
+font-size: 40px;
+animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+0%{
+transform: translateY(0);
+opacity:1;
+}
+100%{
+transform: translateY(-120vh);
+opacity:0;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="balloon" style="left:10%">🎈</div>
+<div class="balloon" style="left:25%">🎈</div>
+<div class="balloon" style="left:40%">🎈</div>
+<div class="balloon" style="left:60%">🎈</div>
+<div class="balloon" style="left:75%">🎈</div>
+<div class="balloon" style="left:90%">🎈</div>
+
+
+
+
+<h1 id="title">🎁 Tap to Open Your Surprise 🎁</h1>
+
+<button id="openBtn" onclick="showSurprise()">Open</button>
+
+
+<div id="message">
+<h2>🎉 Happy Birthday 🎉</h2>
+<p>Happy Birthday to someone truly special! 🎂
+May your life be filled with love, happiness, and amazing adventures.
+May all your dreams come true today and always. 🌟❤️</p>
+
+<img src="./photo.jpg" width="450">
+
+</div>
+
+<audio id="music"> 
+<source src="music.mp3" type="audio/mpeg">
+ss</audio>
+
+<script>
+function showSurprise(){
+document.getElementById("message").style.display="block";
+document.getElementById("music").play();
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+function showSurprise(){
+
+document.getElementById("message").style.display="block";
+
+document.getElementById("music").play();
+
+/* Hide title and button */
+
+document.getElementById("title").style.display="none";
+document.getElementById("openBtn").style.display="none";
+
+confetti({
+particleCount:200,
+spread:120
+});
+
+}
+
+</script>
+</body>
+</html>
